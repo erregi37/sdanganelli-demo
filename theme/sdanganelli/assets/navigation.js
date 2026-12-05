@@ -21,3 +21,32 @@
     mobile.addEventListener('change', sync);
     sync();
 })();
+
+/* Progressive enhancement: link to real curriculum headings, without changing stored content. */
+(() => {
+    const content = document.querySelector('.sd-cv-copy .sd-content');
+    const index = document.querySelector('.sd-cv-index');
+    if (!content || !index) return;
+    const list = index.querySelector('ul');
+    if (!list) return;
+    const headings = [...content.querySelectorAll('h2')].filter(h => h.textContent.trim());
+    if (headings.length < 2) return;
+    const occupied = new Set([...document.querySelectorAll('[id]')].map(el => el.id));
+    let sequence = 0;
+    for (const heading of headings) {
+        if (!heading.id) {
+            let id;
+            do { id = 'sd-cv-section-' + (++sequence); } while (occupied.has(id));
+            heading.id = id;
+            occupied.add(id);
+        }
+        if (document.getElementById(heading.id) !== heading) continue;
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.setAttribute('href', '#' + encodeURIComponent(heading.id));
+        a.textContent = heading.textContent.trim();
+        li.appendChild(a);
+        list.appendChild(li);
+    }
+    if (list.children.length >= 2) index.hidden = false;
+})();

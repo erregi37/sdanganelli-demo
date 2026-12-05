@@ -1,7 +1,7 @@
 /*
 Theme Name: Sdanganelli
 Description: Base di sviluppo del tema istituzionale ed editoriale.
-Version: 0.7.0
+Version: 0.8.0
 Requires at least: 6.6
 Requires PHP: 8.2
 Text Domain: sdanganelli
@@ -197,3 +197,24 @@ img, video { height: auto; }
 .sd-person-link { display:block; margin-top:auto; padding-top:.7rem; border-top:1px solid var(--sd-line); font-size:.88rem; font-weight:600; }
 @media (max-width:900px) { .sd-roster { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:480px) { .sd-roster { grid-template-columns:minmax(0,1fr); } }
+
+/* Professional curriculum: native content with progressive section navigation. */
+.sd-cv-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,280px); gap:clamp(1.5rem,4vw,3rem); align-items:start; }
+.sd-cv-layout > * { min-width:0; }
+.sd-cv-copy { max-width:76ch; }
+.sd-cv-copy .sd-content h2 { font-size:clamp(1.35rem,2.4vw,1.8rem); padding-top:1.15rem; border-top:1px solid var(--sd-line); margin:1.7rem 0 .9rem; scroll-margin-top:3rem; }
+.sd-cv-copy .sd-content > h2:first-child { margin-top:0; border-top:0; padding-top:0; }
+.sd-cv-copy .sd-content h3 { font-size:1.2rem; }
+.sd-cv-index { padding:1rem 1.25rem; margin-bottom:1.75rem; background:#f5f7f8; border:1px solid var(--sd-line); }
+.sd-cv-index[hidden] { display:none; }
+.sd-cv-index p { font-weight:650; margin:0 0 .5rem; }
+.sd-cv-index ul { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:.45rem 1rem; }
+.sd-cv-index a { display:inline-block; font-size:.9rem; }
+.sd-cv-aside { display:grid; gap:1rem; }
+.sd-cv-photo { margin:0; }
+.sd-cv-photo img { display:block; width:100%; height:auto; }
+.sd-cv-photo figcaption { color:#435964; font-size:.8rem; margin-top:.4rem; }
+@media (max-width:760px) {
+  .sd-cv-layout { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+  .sd-cv-copy { max-width:none; }
+}
