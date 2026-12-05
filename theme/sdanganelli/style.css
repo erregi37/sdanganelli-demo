@@ -1,7 +1,7 @@
 /*
 Theme Name: Sdanganelli
 Description: Base di sviluppo del tema istituzionale ed editoriale.
-Version: 0.10.0
+Version: 0.11.0
 Requires at least: 6.6
 Requires PHP: 8.2
 Text Domain: sdanganelli
@@ -260,3 +260,20 @@ img, video { height: auto; }
 .sd-footer-bottom-inner p { margin:0; }
 @media (max-width:760px) { .sd-footer .sd-footer-inner { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:480px) { .sd-footer .sd-footer-inner { grid-template-columns:minmax(0,1fr); gap:1.4rem; } .sd-footer-bottom-inner { flex-direction:column; } }
+
+/* Native legal archive, progressively enhanced by ordinary GET forms. */
+.sd-archive-filters { background:#f5f7f8; border:1px solid var(--sd-line); padding:clamp(1rem,3vw,1.7rem); margin-bottom:1.5rem; }
+.sd-archive-filters label { display:block; font-size:.86rem; font-weight:650; margin-bottom:.35rem; }
+.sd-archive-filters input,.sd-archive-filters select { display:block; width:100%; min-width:0; max-width:100%; min-height:46px; padding:.55rem .65rem; background:#fff; color:var(--sd-ink); border:1px solid #879ba6; border-radius:0; font:inherit; }
+.sd-archive-filters select:focus-visible { outline:3px solid #17445a; outline-offset:3px; }
+.sd-filter-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1rem; }
+.sd-filter-grid > div { min-width:0; }
+.sd-filter-actions { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-top:1.2rem; }
+.sd-filter-actions button { min-height:46px; padding:.65rem 1.15rem; border:1px solid var(--sd-navy); background:var(--sd-navy); color:#fff; font:600 .9rem/1.5 system-ui,sans-serif; cursor:pointer; }
+.sd-filter-actions button:hover { background:#17445a; }
+.sd-filter-actions a { display:inline-flex; align-items:center; min-height:44px; font-size:.9rem; }
+.sd-filter-notice,.sd-archive-count { font-size:.9rem; color:#435964; }
+.sd-archive-count { margin:0; padding-block:.4rem; }
+.sd-archive-taxonomy { display:flex; flex-wrap:wrap; gap:.3rem .6rem; font-size:.78rem; color:#435964; margin:.2rem 0 .4rem; }
+.sd-archive-taxonomy span { display:inline-block; padding:.1rem .5rem; background:#f1f5f6; border:1px solid #dfe6e9; }
+@media (max-width:560px) { .sd-filter-grid { grid-template-columns:minmax(0,1fr); } .sd-filter-actions { align-items:stretch; flex-direction:column; gap:.3rem; } .sd-filter-actions a { justify-content:center; } }

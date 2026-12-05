@@ -128,3 +128,5 @@ function sdanganelli_customize_footer( $customize ) {
     ) );
 }
 add_action( 'customize_register', 'sdanganelli_customize_footer' );
+
+require_once get_theme_file_path( '/inc/archive-filters.php' );
