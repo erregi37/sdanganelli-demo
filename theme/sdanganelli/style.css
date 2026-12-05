@@ -1,7 +1,7 @@
 /*
 Theme Name: Sdanganelli
 Description: Base di sviluppo del tema istituzionale ed editoriale.
-Version: 0.8.0
+Version: 0.9.0
 Requires at least: 6.6
 Requires PHP: 8.2
 Text Domain: sdanganelli
@@ -218,3 +218,24 @@ img, video { height: auto; }
   .sd-cv-layout { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
   .sd-cv-copy { max-width:none; }
 }
+
+/* Contacts: native settings, direct links and no automatic third-party requests. */
+.sd-contact-layout { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,4vw,3rem); align-items:start; }
+.sd-contact-layout > * { min-width:0; }
+.sd-contact-stack { display:grid; gap:1rem; }
+.sd-contact-card { padding:clamp(1.1rem,2.4vw,1.7rem); border:1px solid var(--sd-line); }
+.sd-contact-card h2 { font-size:clamp(1.35rem,2.3vw,1.7rem); font-weight:400; margin:0 0 .7rem; }
+.sd-contact-card p { margin:.5rem 0; }
+.sd-contact-card address { font-style:normal; white-space:pre-line; }
+.sd-contact-card dl { margin:0; }
+.sd-contact-card dt { color:#526773; font-weight:600; font-size:.8rem; margin-top:.85rem; }
+.sd-contact-card dd { margin:0; overflow-wrap:anywhere; }
+.sd-contact-actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.2rem; }
+.sd-contact-actions a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.6rem 1rem; background:var(--sd-navy); color:#fff; font-weight:600; text-decoration:none; }
+.sd-contact-actions a:hover { background:#17445a; }
+.sd-contact-note { background:#f5f7f8; }
+.sd-contact-note p { font-size:.9rem; }
+.sd-contact-photo { margin:0; }
+.sd-contact-photo img { width:100%; height:auto; display:block; }
+.sd-contact-photo figcaption { margin-top:.35rem; color:#435964; font-size:.8rem; }
+@media (max-width:760px) { .sd-contact-layout { grid-template-columns:minmax(0,1fr); } }

@@ -89,3 +89,31 @@ function sdanganelli_get_roster( $directory_id ) {
     }
     return $people;
 }
+
+function sdanganelli_contact_checkbox( $value ) {
+    return true === $value || 1 === $value || '1' === $value;
+}
+function sdanganelli_customize_contacts( $customize ) {
+    $customize->add_section( 'sd_contacts', array( 'title' => __( 'Contatti dello Studio', 'sdanganelli' ), 'priority' => 37 ) );
+    $fields = array(
+        'intro' => array( __( 'Breve introduzione', 'sdanganelli' ), 'textarea', 'sanitize_textarea_field' ),
+        'address_1' => array( __( 'Sede principale — indirizzo', 'sdanganelli' ), 'textarea', 'sanitize_textarea_field' ),
+        'address_2' => array( __( 'Seconda sede — indirizzo facoltativo', 'sdanganelli' ), 'textarea', 'sanitize_textarea_field' ),
+        'phone' => array( __( 'Telefono con prefisso internazionale', 'sdanganelli' ), 'text', 'sanitize_text_field' ),
+        'email' => array( __( 'Email dello Studio', 'sdanganelli' ), 'email', 'sanitize_email' ),
+        'email_2' => array( __( 'Seconda email (facoltativa)', 'sdanganelli' ), 'email', 'sanitize_email' ),
+        'pec' => array( __( 'PEC (facoltativa)', 'sdanganelli' ), 'email', 'sanitize_email' ),
+    );
+    foreach ( $fields as $key => $field ) {
+        $key = 'sd_contacts_' . $key;
+        $customize->add_setting( $key, array( 'default' => '', 'sanitize_callback' => $field[2] ) );
+        $customize->add_control( $key, array( 'section' => 'sd_contacts', 'label' => $field[0], 'type' => $field[1] ) );
+    }
+    $customize->add_setting( 'sd_contacts_enabled', array( 'default' => false, 'sanitize_callback' => 'sdanganelli_contact_checkbox' ) );
+    $customize->add_control( 'sd_contacts_enabled', array(
+        'section' => 'sd_contacts', 'type' => 'checkbox',
+        'label' => __( 'Mostra la nuova presentazione dei contatti', 'sdanganelli' ),
+        'description' => __( 'Attiva dopo avere verificato i recapiti. Il contenuto storico rimane salvato nella pagina.', 'sdanganelli' ),
+    ) );
+}
+add_action( 'customize_register', 'sdanganelli_customize_contacts' );
