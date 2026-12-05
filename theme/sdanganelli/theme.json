@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+  "version": 2,
+  "settings": {
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1120px"
+    },
+    "color": {
+      "palette": [
+        {
+          "slug": "navy",
+          "name": "Navy",
+          "color": "#092a3b"
+        },
+        {
+          "slug": "ink",
+          "name": "Inchiostro",
+          "color": "#172e3d"
+        },
+        {
+          "slug": "white",
+          "name": "Bianco",
+          "color": "#ffffff"
+        },
+        {
+          "slug": "surface",
+          "name": "Grigio chiaro",
+          "color": "#f5f7f8"
+        }
+      ]
+    }
+  }
+}
