@@ -1,7 +1,7 @@
 /*
 Theme Name: Sdanganelli
 Description: Base di sviluppo del tema istituzionale ed editoriale.
-Version: 0.4.0
+Version: 0.4.1
 Requires at least: 6.6
 Requires PHP: 8.2
 Text Domain: sdanganelli
@@ -83,9 +83,9 @@ img, video { height: auto; }
 
 /* Shared institutional page layout, preserving original content. */
 .sd-institutional { padding:0; }
-.sd-page-banner { background:var(--sd-navy); color:#fff; padding-block:clamp(2rem,4vw,3.8rem); }
-.sd-page-banner h1 { font-size:clamp(2rem,4vw,3.2rem); font-weight:400; margin:0; letter-spacing:-.025em; }
-.sd-page-body { padding-block:clamp(2rem,4vw,3.5rem); }
+.sd-page-banner { background:var(--sd-navy); color:#fff; padding-block:clamp(1.35rem,2.4vw,2.4rem); }
+.sd-page-banner h1 { font-size:clamp(1.75rem,3vw,2.5rem); font-weight:400; margin:0; letter-spacing:-.025em; }
+.sd-page-body { padding-block:clamp(1.4rem,2.5vw,2.25rem); }
 .sd-page-body .sd-content { font-size:1.04rem; }
 .sd-page-body .sd-content h2 { margin-top:1.8em; font-weight:400; }
 .sd-page-body .sd-content .alignleft { float:left; margin:0 1.25rem 1rem 0; max-width:100%; }
@@ -102,7 +102,7 @@ img, video { height: auto; }
 /* Editorial pages: a readable column, real archive, no forced summaries in article content. */
 .sd-legal-article { padding-block:1.5rem 2rem; }
 .sd-article-heading { margin-bottom:2rem; border-bottom:1px solid var(--sd-line); padding-bottom:1.25rem; }
-.sd-article-heading h1 { font-size:clamp(1.9rem,4vw,2.8rem); font-weight:400; line-height:1.24; margin:.5rem 0 1rem; }
+.sd-article-heading h1 { font-size:clamp(1.45rem,2.4vw,2rem); font-weight:400; line-height:1.35; margin:.5rem 0 1rem; }
 .sd-entry-meta { font-size:.86rem; color:#526773; margin:.25rem 0 .65rem; }
 .sd-legal-article .sd-content { font-size:1.04rem; line-height:1.85; }
 .sd-content a { overflow-wrap:anywhere; }
@@ -111,7 +111,7 @@ img, video { height: auto; }
 .sd-tag-list a { padding:.35rem .65rem; border:1px solid var(--sd-line); text-decoration:none; font-size:.85rem; }
 .sd-archive-intro { margin:1rem 0 0; color:#dce8ee; }
 .sd-archive-list { max-width:860px; margin-inline:auto; }
-.sd-archive-entry h2 { font-size:clamp(1.3rem,2.5vw,1.8rem); font-weight:400; margin:.5rem 0; }
+.sd-archive-entry h2 { font-size:clamp(1.15rem,1.8vw,1.4rem); font-weight:400; line-height:1.4; margin:.5rem 0; }
 .sd-archive-entry h2 a { color:var(--sd-navy); text-decoration:none; }
 .sd-archive-entry h2 a:hover { text-decoration:underline; }
 .sd-entry-summary { color:#435964; }
@@ -126,3 +126,12 @@ img, video { height: auto; }
 .navigation .page-numbers { display:inline-block; padding:.3rem .6rem; }
 .navigation .current { background:var(--sd-navy); color:#fff; }
 @media (max-width:420px) { .sd-search-row { flex-direction:column; } }
+
+/* Staging review: compact headings, readable article body, original content unchanged. */
+.sd-legal-article.sd-article { max-width:960px; padding-block:0 2rem; }
+.sd-legal-article > .sd-content, .sd-legal-article > .sd-featured, .sd-legal-article > .sd-tag-list, .sd-legal-article > .post-navigation { max-width:76ch; margin-inline:auto; }
+.sd-page-body .sd-content > h2:first-child { margin-top:0; }
+.sd-page-body .sd-content > :first-child { margin-top:0; }
+.sd-archive-intro { margin-top:.55rem; }
+.sd-archive-entry { padding-block:1.1rem; }
+.sd-entry-summary p:last-child { margin-bottom:.65rem; }

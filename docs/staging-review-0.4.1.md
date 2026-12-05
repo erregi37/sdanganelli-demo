@@ -1,0 +1,3 @@
+# Staging review 0.4.1
+
+Desktop screenshots supplied by the user show institutional page, category archive and an individual legal article rendered by the active theme. Long article headings occupy excessive vertical space; archive titles and page banners also need tighter typography. Date ordering is month-first. This update reduces heading sizes, widens the single-article heading area while retaining the readable body column, reduces vertical whitespace and formats publication dates day-month-year. No post data or permalinks are changed. Logo and official photographs are pending. Search, pagination, PDF access, mobile and keyboard interaction remain untested. Update requires successful CI and staging verification; no automatic deployment.

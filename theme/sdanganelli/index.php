@@ -16,7 +16,7 @@
                 <?php if ( is_singular() ) : ?>
                     <h1><?php the_title(); ?></h1>
                     <?php if ( 'post' === get_post_type() ) : ?>
-                        <p><time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time> · <?php the_author_posts_link(); ?></p>
+                        <p><time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( 'j F Y' ) ); ?></time> · <?php the_author_posts_link(); ?></p>
                     <?php endif; ?>
                     <div class="sd-content"><?php the_content(); wp_link_pages(); ?></div>
                 <?php else : ?>

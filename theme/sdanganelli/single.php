@@ -12,7 +12,7 @@
             <?php endif; endif; ?>
             <header class="sd-article-heading">
                 <h1><?php the_title(); ?></h1>
-                <p class="sd-entry-meta"><time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time> · <?php the_author_posts_link(); ?></p>
+                <p class="sd-entry-meta"><time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( 'j F Y' ) ); ?></time> · <?php the_author_posts_link(); ?></p>
             </header>
             <?php if ( has_post_thumbnail() && ! post_password_required() ) : ?>
                 <div class="sd-featured"><?php the_post_thumbnail( 'large' ); ?></div>
