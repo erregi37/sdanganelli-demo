@@ -1,7 +1,7 @@
 /*
 Theme Name: Sdanganelli
 Description: Base di sviluppo del tema istituzionale ed editoriale.
-Version: 0.11.0
+Version: 0.12.0
 Requires at least: 6.6
 Requires PHP: 8.2
 Text Domain: sdanganelli
@@ -277,3 +277,11 @@ img, video { height: auto; }
 .sd-archive-taxonomy { display:flex; flex-wrap:wrap; gap:.3rem .6rem; font-size:.78rem; color:#435964; margin:.2rem 0 .4rem; }
 .sd-archive-taxonomy span { display:inline-block; padding:.1rem .5rem; background:#f1f5f6; border:1px solid #dfe6e9; }
 @media (max-width:560px) { .sd-filter-grid { grid-template-columns:minmax(0,1fr); } .sd-filter-actions { align-items:stretch; flex-direction:column; gap:.3rem; } .sd-filter-actions a { justify-content:center; } }
+
+/* Editorial collections use the existing archive cards and native links. */
+.sd-collection-intro { max-width:76ch; color:#435964; margin:0 0 .85rem; }
+.sd-collection-back { margin:0 0 1.5rem; font-size:.9rem; }
+.sd-collection-empty { background:#f5f7f8; border:1px solid var(--sd-line); padding:1.25rem; }
+.sd-collection-empty p { margin:0; }
+.sd-collection-pagination { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-top:1.5rem; font-size:.9rem; }
+.sd-collection-pagination a { display:inline-flex; align-items:center; min-height:44px; padding:.45rem .8rem; border:1px solid var(--sd-line); }
