@@ -1,7 +1,7 @@
 /*
 Theme Name: Sdanganelli
 Description: Base di sviluppo del tema istituzionale ed editoriale.
-Version: 0.4.1
+Version: 0.5.0
 Requires at least: 6.6
 Requires PHP: 8.2
 Text Domain: sdanganelli
@@ -135,3 +135,28 @@ img, video { height: auto; }
 .sd-archive-intro { margin-top:.55rem; }
 .sd-archive-entry { padding-block:1.1rem; }
 .sd-entry-summary p:last-child { margin-bottom:.65rem; }
+
+/* Practice detail: native editorial image and compact service navigation. */
+.sd-practice-banner .sd-kicker { color:#c2d6df; margin-bottom:.65rem; }
+.sd-practice-banner .sd-kicker a { color:inherit; }
+.sd-practice-banner a:focus-visible { outline-color:white; }
+.sd-practice-detail { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,300px); gap:clamp(1.5rem,4vw,3rem); align-items:start; }
+.sd-practice-detail > * { min-width:0; }
+.sd-practice-detail .sd-content { max-width:76ch; }
+.sd-practice-detail .sd-content h2 { margin-top:1.5em; }
+.sd-practice-detail .sd-content li { margin-bottom:.45rem; }
+.sd-practice-photo { margin:0 0 1.5rem; }
+.sd-practice-photo img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+.sd-practice-photo figcaption { color:#435964; font-size:.8rem; margin-top:.4rem; }
+.sd-practice-aside { display:grid; gap:1rem; }
+.sd-practice-contact { padding:1.4rem; background:var(--sd-navy); color:#fff; }
+.sd-practice-contact h2,.sd-practice-resources h2 { font-size:1.35rem; font-weight:400; margin:0 0 .65rem; }
+.sd-practice-contact p { color:#e1ebef; font-size:.9rem; }
+.sd-practice-contact .sd-button { width:100%; text-align:center; }
+.sd-practice-contact a:focus-visible { outline-color:white; }
+.sd-practice-resources { border:1px solid var(--sd-line); padding:1.25rem; }
+.sd-practice-resources a { display:block; font-size:.9rem; padding:.45rem 0; }
+@media (max-width:760px) {
+  .sd-practice-detail { grid-template-columns:minmax(0,1fr); }
+  .sd-practice-detail .sd-content { max-width:none; }
+}
