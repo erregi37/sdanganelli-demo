@@ -1,0 +1,34 @@
+name: Theme validation and ZIP
+on:
+  push:
+    branches: [wordpress-theme]
+    paths:
+      - 'theme/sdanganelli/**'
+      - '.github/workflows/theme-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP syntax
+        run: |
+          php -v
+          find theme/sdanganelli -name '*.php' -print0 | xargs -0 -r -n1 php -l
+      - name: Validate JSON and JavaScript syntax
+        run: |
+          python3 -m json.tool theme/sdanganelli/theme.json >/dev/null
+          node --check theme/sdanganelli/assets/navigation.js
+      - name: Package theme only
+        run: |
+          cd theme
+          zip -r ../sdanganelli-theme.zip sdanganelli
+          unzip -t ../sdanganelli-theme.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdanganelli-theme
+          path: sdanganelli-theme.zip
+          if-no-files-found: error
+          retention-days: 14
