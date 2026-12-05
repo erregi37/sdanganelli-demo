@@ -1,7 +1,7 @@
 /*
 Theme Name: Sdanganelli
 Description: Base di sviluppo del tema istituzionale ed editoriale.
-Version: 0.5.0
+Version: 0.6.0
 Requires at least: 6.6
 Requires PHP: 8.2
 Text Domain: sdanganelli
@@ -159,4 +159,29 @@ img, video { height: auto; }
 @media (max-width:760px) {
   .sd-practice-detail { grid-template-columns:minmax(0,1fr); }
   .sd-practice-detail .sd-content { max-width:none; }
+}
+
+/* Studio profile: original editorial content, optional image and related pages. */
+.sd-studio-banner .sd-kicker { color:#c2d6df; margin-bottom:.65rem; }
+.sd-studio-lead { max-width:66ch; margin:.8rem 0 0; color:#e1ebef; }
+.sd-studio-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,320px); gap:clamp(1.5rem,4vw,3rem); align-items:start; }
+.sd-studio-layout > * { min-width:0; }
+.sd-studio-copy { max-width:76ch; }
+.sd-studio-copy .sd-content p { margin-block:0 1.15em; }
+.sd-studio-copy .sd-content h2 { font-size:clamp(1.35rem,2.4vw,1.8rem); margin-block:1.6em .6em; }
+.sd-studio-aside { display:grid; gap:1.25rem; }
+.sd-studio-photo { margin:0; }
+.sd-studio-photo img { display:block; width:100%; height:auto; }
+.sd-studio-photo figcaption { color:#435964; font-size:.8rem; margin-top:.4rem; }
+.sd-studio-links { padding:1.3rem; background:#f5f7f8; border:1px solid var(--sd-line); }
+.sd-studio-links h2 { font:400 1.35rem/1.3 Georgia,serif; margin:0 0 .65rem; }
+.sd-studio-links ul { list-style:none; padding:0; margin:0; }
+.sd-studio-links li+li { border-top:1px solid var(--sd-line); }
+.sd-studio-links a { display:block; padding:.75rem 0; font-size:.9rem; }
+.sd-studio-cta { margin-top:1.5rem; }
+.sd-studio-cta a { display:inline-flex; align-items:center; min-height:44px; padding:.65rem 1.2rem; background:var(--sd-navy); color:#fff; font-weight:600; text-decoration:none; }
+.sd-studio-cta a:hover { background:#17445a; }
+@media (max-width:760px) {
+    .sd-studio-layout { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+    .sd-studio-copy { max-width:none; }
 }
