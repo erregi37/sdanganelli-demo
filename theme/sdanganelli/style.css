@@ -1,7 +1,7 @@
 /*
 Theme Name: Sdanganelli
 Description: Base di sviluppo del tema istituzionale ed editoriale.
-Version: 0.9.0
+Version: 0.10.0
 Requires at least: 6.6
 Requires PHP: 8.2
 Text Domain: sdanganelli
@@ -239,3 +239,24 @@ img, video { height: auto; }
 .sd-contact-photo img { width:100%; height:auto; display:block; }
 .sd-contact-photo figcaption { margin-top:.35rem; color:#435964; font-size:.8rem; }
 @media (max-width:760px) { .sd-contact-layout { grid-template-columns:minmax(0,1fr); } }
+
+/* Compact institutional footer, with native navigation and shared contact settings. */
+.sd-footer { margin-top:auto; padding:0; background:var(--sd-navy); color:#e1ebef; border:0; }
+.sd-footer .sd-footer-inner { display:grid; grid-template-columns:1.15fr .85fr 1fr; gap:clamp(1.25rem,3vw,2.5rem); align-items:start; padding-block:2rem; }
+.sd-footer .sd-footer-inner p { font-weight:400; margin:.35rem 0; }
+.sd-footer-brand { font:600 1.3rem/1.35 Georgia,serif; color:#fff; }
+.sd-footer-subtitle { font-size:.72rem; text-transform:uppercase; letter-spacing:.13em; }
+.sd-footer h2 { font:600 .94rem/1.4 system-ui,sans-serif; color:#fff; margin:0 0 .65rem; }
+.sd-footer a { color:#e1ebef; text-underline-offset:.2em; }
+.sd-footer a:hover { color:#fff; }
+.sd-footer a:focus-visible { outline-color:#fff; }
+.sd-footer address { font-style:normal; white-space:pre-line; }
+.sd-footer .sd-footer-inner { font-size:.88rem; }
+.sd-footer .sd-footer-links { list-style:none; padding:0; margin:0; display:grid; gap:.3rem; }
+.sd-footer .sd-footer-links a { display:inline-block; padding:.22rem 0; font-size:.88rem; }
+.sd-footer-contacts { display:grid; gap:.65rem; }
+.sd-footer-bottom { border-top:1px solid rgba(255,255,255,.24); }
+.sd-footer-bottom-inner { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem 1.5rem; padding-block:.9rem; font-size:.78rem; }
+.sd-footer-bottom-inner p { margin:0; }
+@media (max-width:760px) { .sd-footer .sd-footer-inner { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:480px) { .sd-footer .sd-footer-inner { grid-template-columns:minmax(0,1fr); gap:1.4rem; } .sd-footer-bottom-inner { flex-direction:column; } }

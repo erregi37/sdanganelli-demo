@@ -117,3 +117,14 @@ function sdanganelli_customize_contacts( $customize ) {
     ) );
 }
 add_action( 'customize_register', 'sdanganelli_customize_contacts' );
+
+function sdanganelli_customize_footer( $customize ) {
+    $customize->add_section( 'sd_footer', array( 'title' => __( 'Footer istituzionale', 'sdanganelli' ), 'priority' => 38 ) );
+    $customize->add_setting( 'sd_footer_legal_details', array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
+    $customize->add_control( 'sd_footer_legal_details', array(
+        'section' => 'sd_footer', 'type' => 'text',
+        'label' => __( 'Dati fiscali e identificativi', 'sdanganelli' ),
+        'description' => __( 'Inserire soltanto dati confermati dallo Studio. Se vuoto, non viene mostrato.', 'sdanganelli' ),
+    ) );
+}
+add_action( 'customize_register', 'sdanganelli_customize_footer' );
