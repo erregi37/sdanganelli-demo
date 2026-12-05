@@ -1,7 +1,7 @@
 /*
 Theme Name: Sdanganelli
 Description: Base di sviluppo del tema istituzionale ed editoriale.
-Version: 0.6.0
+Version: 0.7.0
 Requires at least: 6.6
 Requires PHP: 8.2
 Text Domain: sdanganelli
@@ -185,3 +185,15 @@ img, video { height: auto; }
     .sd-studio-layout { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
     .sd-studio-copy { max-width:none; }
 }
+
+/* Editable professional roster. No fabricated portraits or inactive links. */
+.sd-roster-intro { max-width:76ch; margin:0 0 2rem; }
+.sd-roster { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin-block:1.75rem 2rem; }
+.sd-person { display:flex; flex-direction:column; min-width:0; border:1px solid var(--sd-line); background:#fff; }
+.sd-person-image { display:block; width:100%; aspect-ratio:4/5; height:auto; object-fit:cover; object-position:center 25%; }
+.sd-person-body { padding:1.15rem; display:flex; flex-direction:column; flex:1; }
+.sd-person-role { color:#526773; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; margin:0 0 .45rem; }
+.sd-person h2 { font-size:clamp(1.2rem,2vw,1.5rem); font-weight:400; margin:0 0 1rem; }
+.sd-person-link { display:block; margin-top:auto; padding-top:.7rem; border-top:1px solid var(--sd-line); font-size:.88rem; font-weight:600; }
+@media (max-width:900px) { .sd-roster { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:480px) { .sd-roster { grid-template-columns:minmax(0,1fr); } }

@@ -55,3 +55,37 @@ function sdanganelli_customize_home( $customize ) {
     }
 }
 add_action( 'customize_register', 'sdanganelli_customize_home' );
+
+/** The roster is presentation configuration; existing page content is retained. */
+function sdanganelli_customize_roster( $customize ) {
+    $customize->add_section( 'sd_roster', array( 'title' => __( 'Professionisti dello Studio', 'sdanganelli' ), 'priority' => 36 ) );
+    $customize->add_setting( 'sd_roster_intro', array( 'default' => '', 'sanitize_callback' => 'sanitize_textarea_field' ) );
+    $customize->add_control( 'sd_roster_intro', array( 'section' => 'sd_roster', 'type' => 'textarea', 'label' => __( 'Presentazione dei professionisti', 'sdanganelli' ), 'description' => __( 'Quando le schede sono configurate, questo testo sostituisce visivamente il contenuto storico, che resta salvato nella pagina.', 'sdanganelli' ) ) );
+    for ( $i = 1; $i <= 4; $i++ ) {
+        $base = 'sd_roster_' . $i;
+        $customize->add_setting( $base . '_name', array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
+        $customize->add_control( $base . '_name', array( 'section' => 'sd_roster', 'label' => sprintf( __( 'Professionista %d — nome', 'sdanganelli' ), $i ), 'type' => 'text' ) );
+        $customize->add_setting( $base . '_page', array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
+        $customize->add_control( $base . '_page', array( 'section' => 'sd_roster', 'label' => sprintf( __( 'Professionista %d — pagina curriculum', 'sdanganelli' ), $i ), 'type' => 'dropdown-pages' ) );
+        $customize->add_setting( $base . '_photo', array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
+        $customize->add_control( new WP_Customize_Media_Control( $customize, $base . '_photo', array(
+            'section' => 'sd_roster', 'label' => sprintf( __( 'Professionista %d — ritratto ufficiale', 'sdanganelli' ), $i ), 'mime_type' => 'image',
+        ) ) );
+    }
+}
+add_action( 'customize_register', 'sdanganelli_customize_roster' );
+
+function sdanganelli_get_roster( $directory_id ) {
+    $people = array();
+    for ( $i = 1; $i <= 4; $i++ ) {
+        $base = 'sd_roster_' . $i;
+        $name = trim( (string) get_theme_mod( $base . '_name', '' ) );
+        if ( '' === $name ) { continue; }
+        $id = absint( get_theme_mod( $base . '_page', 0 ) );
+        $url = $id && $id !== (int) $directory_id ? sdanganelli_home_page_url( $base . '_page' ) : '';
+        $photo = absint( get_theme_mod( $base . '_photo', 0 ) );
+        if ( $photo && ! wp_attachment_is_image( $photo ) ) { $photo = 0; }
+        $people[] = array( 'name' => $name, 'url' => $url, 'photo' => $photo );
+    }
+    return $people;
+}
