@@ -1,7 +1,7 @@
 /*
 Theme Name: Sdanganelli
 Description: Base di sviluppo del tema istituzionale ed editoriale.
-Version: 0.2.0
+Version: 0.3.0
 Requires at least: 6.6
 Requires PHP: 8.2
 Text Domain: sdanganelli
@@ -79,4 +79,22 @@ img, video { height: auto; }
   .sd-hero-inner { grid-template-columns:1fr; gap:1.25rem; padding-block:2.5rem; }
   .sd-hero-mark { display:none; }
   .sd-actions { flex-direction:column; align-items:stretch; }
+}
+
+/* Shared institutional page layout, preserving original content. */
+.sd-institutional { padding:0; }
+.sd-page-banner { background:var(--sd-navy); color:#fff; padding-block:clamp(2rem,4vw,3.8rem); }
+.sd-page-banner h1 { font-size:clamp(2rem,4vw,3.2rem); font-weight:400; margin:0; letter-spacing:-.025em; }
+.sd-page-body { padding-block:clamp(2rem,4vw,3.5rem); }
+.sd-page-body .sd-content { font-size:1.04rem; }
+.sd-page-body .sd-content h2 { margin-top:1.8em; font-weight:400; }
+.sd-page-body .sd-content .alignleft { float:left; margin:0 1.25rem 1rem 0; max-width:100%; }
+.sd-page-body .sd-content .alignright { float:right; margin:0 0 1rem 1.25rem; max-width:100%; }
+.sd-practice-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:1rem; margin-block:0 2.5rem; }
+.sd-profile-grid { margin-block:2rem 0; }
+.sd-practice-card { display:flex; flex-direction:column; gap:.3rem; }
+.sd-practice-card .sd-practice-more { margin-top:auto; padding-top:.7rem; font-weight:600; }
+.sd-profile-photo { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; margin-bottom:1rem; }
+@media (max-width:480px) {
+  .sd-page-body .sd-content .alignleft,.sd-page-body .sd-content .alignright { float:none; margin:0 0 1rem; }
 }
