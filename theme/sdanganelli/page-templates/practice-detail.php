@@ -38,6 +38,7 @@ get_header();
                                 </figure>
                             <?php endif; ?>
                             <div class="sd-content"><?php the_content(); wp_link_pages(); ?></div>
+                            <?php get_template_part( 'template-parts/practice-related' ); ?>
                         </div>
                         <aside class="sd-practice-aside" aria-label="<?php esc_attr_e( 'Contatti e risorse', 'sdanganelli' ); ?>">
                             <?php if ( $sd_contact_url ) : ?>

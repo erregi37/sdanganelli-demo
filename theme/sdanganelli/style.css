@@ -1,7 +1,7 @@
 /*
 Theme Name: Sdanganelli
 Description: Base di sviluppo del tema istituzionale ed editoriale.
-Version: 0.12.0
+Version: 0.13.0
 Requires at least: 6.6
 Requires PHP: 8.2
 Text Domain: sdanganelli
@@ -285,3 +285,17 @@ img, video { height: auto; }
 .sd-collection-empty p { margin:0; }
 .sd-collection-pagination { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-top:1.5rem; font-size:.9rem; }
 .sd-collection-pagination a { display:inline-flex; align-items:center; min-height:44px; padding:.45rem .8rem; border:1px solid var(--sd-line); }
+
+/* Practice-related publications: compact, semantic, responsive. */
+.sd-practice-related { margin-top:2.4rem; border-top:1px solid var(--sd-line); padding-top:1.55rem; }
+.sd-practice-related h2 { font-size:clamp(1.35rem,2.4vw,1.8rem); font-weight:400; margin:0 0 .45rem; }
+.sd-related-intro { color:#435964; font-size:.9rem; margin:0 0 1rem; }
+.sd-related-list { list-style:none; padding:0; margin:0 0 1.25rem; display:grid; gap:.75rem; }
+.sd-related-list li { border:1px solid var(--sd-line); padding:.9rem 1rem; min-width:0; }
+.sd-related-list time { display:block; font-size:.8rem; color:#526773; margin-bottom:.35rem; }
+.sd-related-list h3 { font:400 1.1rem/1.5 Georgia,serif; margin:0; }
+.sd-related-list h3 a { color:var(--sd-navy); text-decoration:none; overflow-wrap:anywhere; }
+.sd-related-list h3 a:hover { text-decoration:underline; }
+.sd-related-all { display:inline-flex; align-items:center; min-height:46px; padding:.7rem 1rem; color:#fff; background:var(--sd-navy); border:1px solid var(--sd-navy); font-size:.88rem; font-weight:600; text-decoration:none; max-width:100%; overflow-wrap:anywhere; }
+.sd-related-all:hover { background:#17445a; color:#fff; text-decoration:underline; }
+@media (max-width:560px) { .sd-related-all { display:flex; width:100%; } }
